@@ -1,11 +1,11 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks>net48</TargetFrameworks>
+		<TargetFrameworks>net48;net9.0-windows;net10.0-windows</TargetFrameworks>
 		<AssemblyName>Aurora.Forms</AssemblyName>
 		<RootNamespace>Aurora.Forms</RootNamespace>
 		<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-		<VersionPrefix>1.0.1</VersionPrefix>
+		<VersionPrefix>1.0.2</VersionPrefix>
 		<PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
 		<PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
 		<ImplicitUsings>disable</ImplicitUsings>
@@ -13,9 +13,15 @@
 		<Description>Windows forms helper</Description>
 		<Copyright>Nanuit(c) 2022</Copyright>
 		<PackageIcon>nuget.png</PackageIcon>
-		<PackageReleaseNotes>projectfile converted to VS2022</PackageReleaseNotes>
+		<PackageReleaseNotes>added net9.0 and net10.0 support</PackageReleaseNotes>
 		<Nullable>enable</Nullable>
 		<LangVersion>8.0</LangVersion>
+		<UseWindowsForms>true</UseWindowsForms>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(TargetFramework)' != 'net48'">
+		<!-- designer serialization of the properties stays the same as in net48 -->
+		<NoWarn>$(NoWarn);WFO1000</NoWarn>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
@@ -41,7 +47,7 @@
 		<ProjectReference Include="..\Aurora.Math\Aurora.Math.csproj" />
 	</ItemGroup>
 
-	<ItemGroup>
+	<ItemGroup Condition="'$(TargetFramework)' == 'net48'">
 		<Reference Include="System.Windows.Forms" />
 	</ItemGroup>
 
