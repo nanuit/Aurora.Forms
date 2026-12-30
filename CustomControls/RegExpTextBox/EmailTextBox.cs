@@ -2,9 +2,10 @@
 {
     public class EmailTextBox : RegExpTextBox
     {
-        public override string RegExpPattern
+        public EmailTextBox()
         {
-            get { return (@"^[A-Za-z0-9](([_\.\-]?[a-zA-Z0-9]+)*)@([A-Za-z0-9]+)(([\.\-]?[a-zA-Z0-9]+)*)\.([A-Za-z]{2,})$"); }
+            // the separators must not be optional, otherwise long texts without @ take exponential time
+            RegExpPattern = @"^[A-Za-z0-9]+([_\.\-][A-Za-z0-9]+)*@[A-Za-z0-9]+([\.\-][A-Za-z0-9]+)*\.[A-Za-z]{2,}$";
         }
     }
 }

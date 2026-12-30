@@ -64,6 +64,7 @@ namespace Aurora.Forms.CustomDataGrid
             dataGridColumn.DataPropertyName = DataName;
             dataGridColumn.Name = HeaderName;
             dataGridColumn.HeaderText = HeaderName;
+            dataGridColumn.ReadOnly = ReadOnly;
             dataGridColumn.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
             dataGridColumn.Width = 50;
             dataGridColumn.SortMode = DataGridViewColumnSortMode.Automatic;
@@ -87,6 +88,7 @@ namespace Aurora.Forms.CustomDataGrid
             dataGridColumn.DataPropertyName = DataName;
             dataGridColumn.Name = HeaderName;
             dataGridColumn.HeaderText = HeaderName;
+            dataGridColumn.ReadOnly = ReadOnly;
             dataGridColumn.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
             dataGridColumn.Width = 50;
             return (dataGridColumn);
